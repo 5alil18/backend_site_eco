@@ -36,7 +36,7 @@ const createCategoryController = async (req, res) => {
   try {
     const create = await createCategory(req.body);
     res.status(201).json({
-      msg: "user created successfuly",
+      msg: "category created successfuly",
       data: create,
     });
   } catch (e) {
@@ -49,7 +49,7 @@ const updateCategoryController = async (req, res) => {
     const { id } = req.params;
     const update = await updateCategory(id, req.body);
     res.status(200).json({
-      msg: "user updated successfuly",
+      msg: "category updated successfuly",
       data: update,
     });
   } catch (e) {
@@ -62,7 +62,7 @@ const deleteCategoryController = async (req, res) => {
     const { id } = req.params;
     const deleted = await deleteCategory(id);
     res.status(200).json({
-      msg: "user deleted successfuly",
+      msg: "category deleted successfuly",
       data: deleted,
     });
   } catch (e) {

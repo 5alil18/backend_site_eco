@@ -26,10 +26,18 @@ const userSchema = new mongoose.Schema(
       enum: ["user", "admin"],
       default: "user",
     },
-
+    /////////////////email verfication
     isVerified: {
       type: Boolean,
       default: false,
+    },
+    tokenVerification: {
+      type: String,
+      default: null,
+    },
+    tokenReset: {
+      type: String,
+      default: null,
     },
   },
   {

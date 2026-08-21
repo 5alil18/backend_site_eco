@@ -16,6 +16,9 @@ app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 const categoryRoute = require("./routes/categoryRoute");
 app.use("/api/category", categoryRoute);
 
+const authRoutes = require("./routes/authRoute");
+app.use("/api/auth", authRoutes);
+
 const port = process.env.PORT;
 app.listen(port, () => {
   console.log("server is runing in port " + port);

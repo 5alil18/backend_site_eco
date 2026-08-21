@@ -28,8 +28,8 @@ const createCategory = async (data) => {
 };
 
 const updateCategory = async (id, data) => {
-  const update = await category.findByIdAndDelete(id, data, {
-    new: true,
+  const update = await category.findByIdAndUpdate(id, data, {
+    new:true,
     runValidators: true,
   });
   if (!update) {
