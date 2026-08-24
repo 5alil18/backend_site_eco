@@ -76,6 +76,8 @@ const getProductByCategoryController = async (req, res) => {
     res.status(500).send(e.message);
   }
 };
+
+
 const getProductByNameController = async (req, res) => {
   try {
     const { name } = req.query;

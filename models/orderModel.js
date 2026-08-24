@@ -34,7 +34,6 @@ const orderSchema = new mongoose.Schema(
           required: true,
           enum: ["s", "m", "l", "xl"],
         },
-
         prix: {
           type: Number,
           required: true,

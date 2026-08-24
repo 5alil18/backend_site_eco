@@ -9,10 +9,28 @@ const {
   deleteCategoryController,
 } = require("../controllers/categoryController");
 
+const authMiddleWare = require("../middleWare/authMidlleWare");
+const roleMiddleWare = require("../middleWare/roleMiddleWare");
+
 router.get("/", getAllCategoryController);
 router.get("/:id", getCategoryByIdController);
-router.post("/create", createCategoryController);
-router.put("/update/:id", updateCategoryController);
-router.delete("/delete/:id", deleteCategoryController);
+router.post(
+  "/create",
+  authMiddleWare,
+  roleMiddleWare("admin"),
+  createCategoryController,
+);
+router.put(
+  "/update/:id",
+  authMiddleWare,
+  roleMiddleWare("admin"),
+  updateCategoryController,
+);
+router.delete(
+  "/delete/:id",
+  authMiddleWare,
+  roleMiddleWare,
+  deleteCategoryController,
+);
 
 module.exports = router;

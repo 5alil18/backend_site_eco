@@ -3,8 +3,11 @@ const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
 const validator = require("validator");
 const senderEmail = require("../config/mailer");
+
+
+
 const getAllUsers = async () => {
-  const get = await User.find().select("-password", "-isVerified");
+  const get = await User.find().select("-password -isVerified");
   if (get.length === 0) {
     throw new Error("users not found");
   }
@@ -156,7 +159,7 @@ const login = async (data) => {
     },
     process.env.JWT_SECRET,
     {
-      expiresIn: "7h",
+      expiresIn: "7d",
     },
   );
   return {
@@ -174,4 +177,5 @@ module.exports = {
   verifyEmail,
   resetPassword,
   forgotPassword,
+  getAllUsers
 };

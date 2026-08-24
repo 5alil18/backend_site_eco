@@ -4,7 +4,6 @@ const app = express();
 app.use(express.json());
 
 ///////////database
-const mongoose = require("mongoose");
 const connectDB = require("./config/db");
 connectDB();
 
@@ -18,6 +17,9 @@ app.use("/api/category", categoryRoute);
 
 const authRoutes = require("./routes/authRoute");
 app.use("/api/auth", authRoutes);
+
+const productRoutes = require("./routes/productRoute");
+app.use("/api/product", productRoutes);
 
 const port = process.env.PORT;
 app.listen(port, () => {

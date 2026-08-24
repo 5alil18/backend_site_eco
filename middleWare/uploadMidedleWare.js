@@ -11,23 +11,19 @@ const storage = multer.diskStorage({
   },
 });
 
-
 ////////////////////Securité
 const fileFilter = (req, file, cb) => {
-  const allowed = ["image/jpeg", "image/png", "image.webp"];
+  const allowed = ["image/jpeg", "image/png", "image/webp"];
   if (allowed.includes(file.mimetype)) {
     cb(null, true);
-  }
-  else{
-    cb(new Error('only images are allowed'))
+  } else {
+    cb(new Error("only images are allowed"));
   }
 };
 
-
 const upload = multer({
-    storage,fileFilter
-})
+  storage,
+  fileFilter,
+});
 
-module.exports = upload
-
-
+module.exports = upload;

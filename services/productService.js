@@ -5,7 +5,7 @@ const category = require("../models/categoryModel");
 const getAllProduct = async () => {
   const getAllProduct = await product.find().populate("category", "name");
   if (getAllProduct.length === 0) {
-    throw new Error("product not found");
+    throw new Error("no products yet");
   }
   return getAllProduct;
 };
@@ -66,7 +66,7 @@ const getProductByName = async (name) => {
     .populate("category", "name");
 
   if (Product.length === 0) {
-    throw new Error("product not found");
+    throw new Error("we dont have any product with this name");
   }
 
   return Product;
@@ -93,7 +93,7 @@ const getProductByCategory = async (categoryId) => {
     .find({ category: categoryId })
     .populate("category", "name");
   if (Product.length === 0) {
-    throw new Error("product not found");
+    throw new Error("this category has no product yet");
   }
   return Product;
 };

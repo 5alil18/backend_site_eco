@@ -1,10 +1,23 @@
 const {
+  getAllUsers,
   register,
   login,
   verifyEmail,
   resetPassword,
   forgotPassword,
 } = require("../services/authService");
+
+const getAllUsersController = async (req, res) => {
+  try {
+    const users = await getAllUsers();
+    res.status(200).json({
+      msg: "all users",
+      users: users,
+    });
+  } catch (e) {
+    res.status(500).send(e.message);
+  }
+};
 
 const registerController = async (req, res) => {
   try {
@@ -31,7 +44,7 @@ const verifyEmailController = async (req, res) => {
 const forgotPasswordController = async (req, res) => {
   try {
     const forgot = await forgotPassword(req.body);
-    res.status(200).json(forgot)
+    res.status(200).json(forgot);
   } catch (e) {
     res.status(400).send(e.message);
   }
@@ -61,6 +74,7 @@ const loginController = async (req, res) => {
 };
 
 module.exports = {
+  getAllUsersController,
   loginController,
   registerController,
   resetPasswordController,

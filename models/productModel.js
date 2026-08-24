@@ -24,13 +24,16 @@ const productSchema = new mongoose.Schema(
     size: {
       type: [String],
       enum: ["s", "m", "l", "xl"],
+    },
+    poiture: {
+      type: [String],
+      enum: ["37", "38", "39", "40", "41", "42", "43", "44", "45"],
+    },
+    category: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "category",
       required: true,
     },
-    category:{
-        type:Object.Schema.Type.ObjectId,
-        ref:"category",
-        required:true
-    }
   },
   {
     timestamps: true,
