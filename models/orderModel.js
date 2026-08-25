@@ -5,44 +5,62 @@ const orderSchema = new mongoose.Schema(
     name: {
       type: String,
       required: true,
+      trim: true,
     },
+
     phone: {
       type: String,
       required: true,
+      trim: true,
     },
+
     wilaya: {
       type: String,
       required: true,
     },
+
     products: [
       {
         product: {
-          type: Object.Schema.Type.ObjectId,
-          ref: "product",
+          type: mongoose.Schema.Types.ObjectId,
+          ref: "Product",
+          required: true,
         },
+
         name: {
           type: String,
           required: true,
         },
+
         quantity: {
-          type: String,
+          type: Number,
           required: true,
-          default: 1,
+          min: 1,
         },
+
         selectedSize: {
           type: String,
-          required: true,
-          enum: ["s", "m", "l", "xl"],
+          enum: ["s", "m", "l", "xl", null],
+          default: null,
         },
+
+        selectedPointure: {
+          type: String,
+          enum: ["37", "38", "39", "40", "41", "42", "43", "44", "45", null],
+          default: null,
+        },
+
         prix: {
           type: Number,
           required: true,
+          min: 0,
         },
       },
     ],
+
     modeLivraison: {
       type: String,
-      enum: ["home", "bureux"],
+      enum: ["home", "bureau"],
       required: true,
     },
 
@@ -56,6 +74,12 @@ const orderSchema = new mongoose.Schema(
       type: Number,
       required: true,
       min: 0,
+    },
+
+    status: {
+      type: String,
+      enum: ["pending", "confirmed", "cancelled", "delivered"],
+      default: "pending",
     },
   },
   {
