@@ -7,6 +7,10 @@ app.use(express.json());
 const connectDB = require("./config/db");
 connectDB();
 
+///////////Redis
+const { connectRedis } = require("./config/redis");
+connectRedis();
+
 /////////////image upload
 const path = require("path");
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
